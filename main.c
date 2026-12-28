@@ -19,7 +19,20 @@ int output[12][12] = {0};
 int fill(int x, int y)
 {
     /* TODO: 境界チェック・値チェック・訪問済みチェックを行い、上下左右を再帰呼び出しする */
+    if (x < 0 || x >= 12 || y < 0 || y >= 12) {
     return 0;
+}
+
+if (input[y][x] != 1 || output [y][x] == 1) {
+    return 0;
+}
+
+output[y][x] = 1;
+
+return 1 + fill(x + 1, y)
+         + fill(x - 1, y)
+         + fill(x, y + 1)
+         + fill(x, y - 1);
 }
 
 int main(void)
